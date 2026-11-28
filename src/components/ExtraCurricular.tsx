@@ -26,25 +26,46 @@ interface TradingCard {
 const cards: TradingCard[] = [
   {
     id: '#001',
-    rarity: 'EPIC',
-    emoji: '🤼‍♂️',
-    title: 'Kabaddi Tournament',
-    badge: 'Runner-Up',
-    achievement: 'Runner-up in the College Kabaddi Tournament.',
-    tagline: 'Zero-latency evasion on the mat.',
-    accentGradient: 'from-emerald-500/25 via-teal-500/10 to-transparent',
+    rarity: 'LEGENDARY',
+    emoji: '🏆',
+    title: 'ZS Campus Beats',
+    badge: 'Top 100 • India',
+    achievement:
+      'Ranked among the Top 100 teams nationwide in the 2026 ZS Campus Beats Tech Challenge.',
+    tagline: 'National-scale problem solving under pressure.',
+    accentGradient: 'from-sky-500/25 via-blue-500/10 to-transparent',
     borderIdle: 'border-white/10',
-    borderActive: 'border-emerald-400/80',
-    badgeClasses: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
-    medallionClasses: 'from-emerald-500/25 to-teal-500/10 border-emerald-400/30',
-    glowBoxShadow: '0 0 45px -4px rgba(16, 185, 129, 0.55), 0 0 18px rgba(52, 211, 153, 0.35)',
-    conicColors: 'from 0deg, #10b981, #2dd4bf, #a7f3d0, #10b981',
-    ballColor: '#34d399',
-    ballGlow: '0 0 20px 6px rgba(52, 211, 153, 0.85)',
-    glareColor: '#34d399',
+    borderActive: 'border-sky-400/80',
+    badgeClasses: 'bg-sky-500/15 text-sky-300 border-sky-400/35',
+    medallionClasses: 'from-sky-500/25 to-blue-500/10 border-sky-400/30',
+    glowBoxShadow: '0 0 45px -4px rgba(56, 189, 248, 0.55), 0 0 18px rgba(56, 189, 248, 0.35)',
+    conicColors: 'from 0deg, #0ea5e9, #38bdf8, #bae6fd, #0ea5e9',
+    ballColor: '#38bdf8',
+    ballGlow: '0 0 20px 6px rgba(56, 189, 248, 0.85)',
+    glareColor: '#38bdf8',
   },
   {
     id: '#002',
+    rarity: 'EPIC',
+    emoji: '🚀',
+    title: 'AMD Slingshot Hackathon',
+    badge: 'Top 10 • State',
+    achievement:
+      'Reached the Top 10 teams in the state at the AMD Slingshot Hackathon.',
+    tagline: 'Rapid prototyping from zero to demo.',
+    accentGradient: 'from-rose-500/25 via-red-500/10 to-transparent',
+    borderIdle: 'border-white/10',
+    borderActive: 'border-rose-400/80',
+    badgeClasses: 'bg-rose-500/15 text-rose-300 border-rose-400/35',
+    medallionClasses: 'from-rose-500/25 to-red-500/10 border-rose-400/30',
+    glowBoxShadow: '0 0 45px -4px rgba(244, 63, 94, 0.55), 0 0 18px rgba(251, 113, 133, 0.35)',
+    conicColors: 'from 0deg, #f43f5e, #fb7185, #fecdd3, #f43f5e',
+    ballColor: '#fb7185',
+    ballGlow: '0 0 20px 6px rgba(251, 113, 133, 0.85)',
+    glareColor: '#fb7185',
+  },
+  {
+    id: '#003',
     rarity: 'LEGENDARY',
     emoji: '🏋️',
     title: 'Weightlifting Competition',
@@ -64,7 +85,26 @@ const cards: TradingCard[] = [
     glareColor: '#fb923c',
   },
   {
-    id: '#003',
+    id: '#004',
+    rarity: 'EPIC',
+    emoji: '🤼‍♂️',
+    title: 'Kabaddi Tournament',
+    badge: 'Runner-Up',
+    achievement: 'Runner-up in the College Kabaddi Tournament.',
+    tagline: 'Zero-latency evasion on the mat.',
+    accentGradient: 'from-emerald-500/25 via-teal-500/10 to-transparent',
+    borderIdle: 'border-white/10',
+    borderActive: 'border-emerald-400/80',
+    badgeClasses: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
+    medallionClasses: 'from-emerald-500/25 to-teal-500/10 border-emerald-400/30',
+    glowBoxShadow: '0 0 45px -4px rgba(16, 185, 129, 0.55), 0 0 18px rgba(52, 211, 153, 0.35)',
+    conicColors: 'from 0deg, #10b981, #2dd4bf, #a7f3d0, #10b981',
+    ballColor: '#34d399',
+    ballGlow: '0 0 20px 6px rgba(52, 211, 153, 0.85)',
+    glareColor: '#34d399',
+  },
+  {
+    id: '#005',
     rarity: 'EPIC',
     emoji: '🎪',
     title: 'Rajasthan Club',
@@ -225,7 +265,7 @@ export default function ExtraCurricular() {
       const targetY = cardRect.top - gridRect.top - BALL_SIZE / 2 + 2;
 
       const prevPos = lastBallPosRef.current;
-      const startX = prevPos ? prevPos.x : targetX + (index === 2 ? 220 : -220);
+      const startX = prevPos ? prevPos.x : targetX + (index % 3 === 2 ? 220 : -220);
       const startY = prevPos ? prevPos.y : targetY - 120;
       const midX = (startX + targetX) / 2;
       const peakY = Math.min(startY, targetY) - 110;
@@ -285,9 +325,9 @@ export default function ExtraCurricular() {
           <Sparkles size={13} className="text-amber-300" aria-hidden="true" />
           <span>HOVER TO IGNITE • CLICK TO FLIP</span>
         </div>
-        <h2 className="text-3xl font-bold text-white mb-4">Extra Curricular</h2>
+        <h2 className="text-3xl font-bold text-white mb-4">Achievements &amp; Highlights</h2>
         <p className="text-zinc-400 max-w-2xl text-lg">
-          Beyond the code — sports, community, and campus life.
+          Tech challenges, hackathons, sports, and campus leadership.
         </p>
       </motion.div>
 
@@ -297,7 +337,7 @@ export default function ExtraCurricular() {
         initial="hidden"
         animate={inView ? 'show' : 'hidden'}
         onMouseLeave={deactivateAll}
-        className="relative grid grid-cols-1 md:grid-cols-3 gap-7"
+        className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"
       >
         {/* Shared Jumping Physics Ball */}
         <AnimatePresence>

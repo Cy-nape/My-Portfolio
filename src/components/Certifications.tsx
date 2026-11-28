@@ -195,33 +195,6 @@ export default function Certifications() {
           })}
         </div>
       </div>
-
-      <div className="mt-32 border-t border-white/10 pt-16">
-        <h3 className="text-2xl font-bold text-white mb-8 text-center">Other Achievements</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="glass p-6 rounded-2xl relative overflow-hidden group"
-          >
-            <div className="absolute top-0 left-0 w-1 h-full bg-blue-500/50 group-hover:bg-blue-400 transition-colors duration-300" />
-            <h4 className="text-xl font-bold text-white mb-2">ZS Campus Beats Tech Challenge</h4>
-            <p className="text-zinc-400">Ranked among the <strong className="text-white">Top 100 teams nationwide</strong> in 2026.</p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="glass p-6 rounded-2xl relative overflow-hidden group"
-          >
-            <div className="absolute top-0 left-0 w-1 h-full bg-red-500/50 group-hover:bg-red-400 transition-colors duration-300" />
-            <h4 className="text-xl font-bold text-white mb-2">AMD Slingshot Hackathon</h4>
-            <p className="text-zinc-400">Reached the <strong className="text-white">Top 10 teams in the state</strong>.</p>
-          </motion.div>
-        </div>
-      </div>
     </section>
   );
 }
