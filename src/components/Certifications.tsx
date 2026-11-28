@@ -1,28 +1,39 @@
 import { useState } from 'react';
-import { motion, AnimatePresence, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 
 const certificatesData = [
   {
     image: "/certificate-1.png",
-    course: "Blockchain and Cryptocurrency",
-    issuer: "NPTEL, IIT Kharagpur",
-    highlights: "2025",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7326278554411843584/"
+    alt: "Intellipaat Academy Free AWS Certification Course certificate",
   },
   {
-    image: "/certificate-2.png", 
-    course: "Cybersecurity Analyst",
-    issuer: "IBM",
-    highlights: "Professional Certificate",
-    link: "https://courses.vit.skillsnetwork.site/certificates/8cdf142b7c5a4e00b3367c7d7ac9c1d1/"
+    image: "/certificate-2.png",
+    alt: "NPTEL IIT Kharagpur Blockchain and its Applications Elite certificate",
   },
   {
     image: "/certificate-3.png",
-    course: "Certified Solutions Architect — Associate",
-    issuer: "AWS",
-    highlights: "SAA-C03",
-    link: "https://cp.certmetrics.com/amazon/en/public/verify/credential/d28f2f75ea4f4108a2a3d3998c25892c/"
-  }
+    alt: "Vityarthi Python Essentials certificate",
+  },
+  {
+    image: "/certificate-4.png",
+    alt: "IBM Career Education Program Cyber Security Analyst certificate",
+  },
+  {
+    image: "/certificate-5.png",
+    alt: "Vityarthi Fundamentals of AI and ML certificate",
+  },
+  {
+    image: "/certificate-6.png",
+    alt: "Vityarthi Programming in Java certificate",
+  },
+  {
+    image: "/certificate-7.png",
+    alt: "Cisco Networking Academy Networking Basics certificate",
+  },
+  {
+    image: "/certificate-8.png",
+    alt: "AWS Training and Certification AWS Cloud Practitioner Essentials certificate",
+  },
 ];
 
 const getRandomRotation = (index: number) => {
@@ -31,31 +42,46 @@ const getRandomRotation = (index: number) => {
 };
 
 const cardVariants: Variants = {
-  idle: (custom: any) => ({
+  idle: (custom: { i: number; reducedMotion: boolean }) => ({
     x: "0%",
-    y: ["0%", `${custom.i % 2 === 0 ? -5 : 5}%`, "0%", `${custom.i % 2 === 0 ? 5 : -5}%`, "0%"],
-    rotate: [
-      getRandomRotation(custom.i), 
-      getRandomRotation(custom.i) + 2, 
-      getRandomRotation(custom.i) - 2, 
-      getRandomRotation(custom.i)
-    ],
-    scale: 1 - (custom.i * 0.02),
-    opacity: 1 - (custom.i * 0.05),
+    y: custom.reducedMotion
+      ? "0%"
+      : ["0%", `${custom.i % 2 === 0 ? -5 : 5}%`, "0%", `${custom.i % 2 === 0 ? 5 : -5}%`, "0%"],
+    rotate: custom.reducedMotion
+      ? getRandomRotation(custom.i)
+      : [
+          getRandomRotation(custom.i),
+          getRandomRotation(custom.i) + 2,
+          getRandomRotation(custom.i) - 2,
+          getRandomRotation(custom.i),
+        ],
+    scale: 1 - custom.i * 0.02,
+    opacity: 1 - custom.i * 0.05,
     filter: "blur(0px) brightness(1)",
     zIndex: certificatesData.length - custom.i,
     transition: {
-      y: { repeat: Infinity, duration: 5 + custom.i * 0.5, ease: "easeInOut" },
-      rotate: { repeat: Infinity, duration: 6 + custom.i * 0.5, ease: "easeInOut" },
+      y: custom.reducedMotion
+        ? { duration: 0.2 }
+        : { repeat: Infinity, duration: 5 + custom.i * 0.5, ease: "easeInOut" },
+      rotate: custom.reducedMotion
+        ? { duration: 0.2 }
+        : { repeat: Infinity, duration: 6 + custom.i * 0.5, ease: "easeInOut" },
       scale: { type: "spring", stiffness: 200, damping: 20 },
-      opacity: { duration: 0.3 }
-    }
+      opacity: { duration: 0.3 },
+    },
   }),
-  grid: (custom: any) => ({
+  grid: (custom: {
+    i: number;
+    xOffset: number;
+    yOffset: number;
+    isHovered: boolean;
+    isDimmed: boolean;
+    isFanningOut: boolean;
+  }) => ({
     x: custom.isHovered ? "0%" : `${custom.xOffset}%`,
-    y: custom.isHovered ? "-5%" : `${custom.yOffset}%`,
+    y: custom.isHovered ? "0%" : `${custom.yOffset}%`,
     rotate: 0,
-    scale: custom.isHovered ? 2.5 : (custom.isDimmed ? 0.9 : 1),
+    scale: custom.isHovered ? 2.4 : custom.isDimmed ? 0.9 : 1,
     opacity: 1,
     filter: custom.isDimmed ? "blur(6px) brightness(0.4)" : "blur(0px) brightness(1)",
     zIndex: custom.isHovered ? 50 : 10,
@@ -63,22 +89,26 @@ const cardVariants: Variants = {
       type: "spring",
       stiffness: 260,
       damping: 20,
-      delay: custom.isFanningOut ? custom.i * 0.02 : 0 
-    }
-  })
+      delay: custom.isFanningOut ? custom.i * 0.02 : 0,
+    },
+  }),
 };
 
 export default function Certifications() {
   const [isFannedOut, setIsFannedOut] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const reducedMotion = Boolean(useReducedMotion());
 
-  const activeData = hoveredIndex !== null ? certificatesData[hoveredIndex] : null;
-  const activeText = activeData ? `${activeData.course} • ${activeData.issuer} • ${activeData.highlights} • ` : "";
-  const repeatedText = activeText.repeat(5);
+  const toggleGrid = () => {
+    setIsFannedOut((prev) => {
+      if (prev) setHoveredIndex(null);
+      return !prev;
+    });
+  };
 
   return (
     <section className="py-24 px-6 max-w-6xl mx-auto overflow-hidden">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
@@ -86,102 +116,81 @@ export default function Certifications() {
         className="mb-16 text-center"
       >
         <h2 className="text-3xl font-bold text-white mb-4">Certifications</h2>
-        <p className="text-zinc-400 max-w-2xl text-lg mx-auto">
-          Click the anti-gravity stack to view my professional credentials in a grid format.
+        <p className="text-zinc-400 max-w-2xl text-lg mx-auto mb-6">
+          Click the anti-gravity stack to view all certificates in a grid, and hover or focus any certificate to inspect it.
         </p>
+        <button
+          type="button"
+          aria-expanded={isFannedOut}
+          onClick={toggleGrid}
+          className="px-4 py-2 rounded-full text-sm font-medium text-white bg-white/10 hover:bg-white/20 active:scale-[0.97] border border-white/15 transition focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 cursor-pointer"
+        >
+          {isFannedOut ? "Stack Certificates" : "View All Certificates"}
+        </button>
       </motion.div>
 
-      <div 
+      <div
         className="relative w-full h-[600px] flex items-center justify-center cursor-pointer"
-        onClick={() => {
-          setIsFannedOut(!isFannedOut);
-          if (isFannedOut) setHoveredIndex(null);
+        onClick={toggleGrid}
+        onMouseLeave={() => {
+          if (!isFannedOut) setHoveredIndex(null);
         }}
-        onMouseLeave={() => { if (!isFannedOut) setHoveredIndex(null); }}
       >
-        {/* Revolving Background Text Layer */}
-        <AnimatePresence>
-          {hoveredIndex !== null && isFannedOut && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 0.15, scale: 1, rotate: 360 }}
-              exit={{ opacity: 0, scale: 0.8, rotate: 0 }}
-              transition={{ 
-                rotate: { repeat: Infinity, duration: 25, ease: "linear" },
-                opacity: { duration: 0.4 },
-                scale: { type: "spring" }
-              }}
-              className="absolute inset-0 m-auto w-[800px] h-[800px] pointer-events-none flex items-center justify-center z-0"
-            >
-              <svg viewBox="0 0 200 200" className="w-full h-full text-white fill-current">
-                <path id="circlePath" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" fill="none" />
-                <text>
-                  <textPath href="#circlePath" startOffset="0%" className="text-[9px] font-mono uppercase tracking-widest">
-                    {repeatedText}
-                  </textPath>
-                </text>
-              </svg>
-            </motion.div>
-          )}
-        </AnimatePresence>
-        
-        {/* Central Info Box */}
-        <AnimatePresence>
-          {hoveredIndex !== null && activeData && isFannedOut && (
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.9 }}
-              className="absolute bottom-4 sm:bottom-12 z-[60] flex flex-col items-center bg-black/70 backdrop-blur-xl px-8 py-4 rounded-3xl border border-white/20 shadow-2xl pointer-events-none"
-            >
-              <h3 className="text-white font-bold text-xl md:text-2xl text-center">{activeData.course}</h3>
-              <p className="text-zinc-300 text-sm md:text-base mt-1 text-center">{activeData.issuer}</p>
-              <div className="flex items-center gap-3 mt-2">
-                <div className="px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full text-xs md:text-sm font-semibold">
-                  {activeData.highlights}
-                </div>
-                {activeData.link && (
-                  <span className="text-zinc-400 text-xs font-mono">Click card to verify →</span>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         {/* Certificate Cards */}
         <div className="relative flex items-center justify-center w-full h-full">
           {certificatesData.map((cert, i) => {
             const col = i % 4;
             const row = Math.floor(i / 4);
-            const xOffset = (col - 1) * 120; // Adjusted for 3 items
-            const yOffset = (row - 0) * 120;
+            const xOffset = (col - 1.5) * 110;
+            const yOffset = (row - 0.5) * 120;
             const isHovered = hoveredIndex === i;
             const isDimmed = hoveredIndex !== null && hoveredIndex !== i;
 
             return (
-              <motion.div
-                key={cert.course}
-                className="absolute w-32 sm:w-48 md:w-56 lg:w-64 aspect-[4/3] rounded-xl overflow-hidden shadow-2xl border border-white/10 glass cursor-pointer"
+              <motion.button
+                key={cert.image}
+                type="button"
+                tabIndex={isFannedOut ? 0 : -1}
+                aria-label={cert.alt}
+                className="absolute w-[72px] sm:w-32 md:w-40 lg:w-56 xl:w-64 aspect-[4/3] rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-white cursor-pointer p-0 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
                 style={{ transformOrigin: "center center" }}
-                custom={{ i, xOffset, yOffset, isHovered, isDimmed, isFanningOut: isFannedOut && hoveredIndex === null }}
+                custom={{
+                  i,
+                  xOffset,
+                  yOffset,
+                  isHovered,
+                  isDimmed,
+                  isFanningOut: isFannedOut && hoveredIndex === null,
+                  reducedMotion,
+                }}
                 variants={cardVariants}
                 initial="idle"
                 animate={isFannedOut ? "grid" : "idle"}
-                onMouseEnter={() => { if (isFannedOut) setHoveredIndex(i); }}
-                onMouseLeave={() => { if (isFannedOut) setHoveredIndex(null); }}
+                onMouseEnter={() => {
+                  if (isFannedOut) setHoveredIndex(i);
+                }}
+                onMouseLeave={() => {
+                  if (isFannedOut) setHoveredIndex(null);
+                }}
+                onFocus={() => {
+                  if (isFannedOut) setHoveredIndex(i);
+                }}
+                onBlur={() => {
+                  if (isFannedOut) setHoveredIndex(null);
+                }}
                 onClick={(e) => {
-                  if (isFannedOut && cert.link) {
+                  if (isFannedOut) {
                     e.stopPropagation();
-                    window.open(cert.link, '_blank', 'noopener noreferrer');
+                    setHoveredIndex((prev) => (prev === i ? null : i));
                   }
                 }}
               >
-                <img 
-                  src={cert.image} 
-                  alt={cert.course} 
-                  className="w-full h-full object-cover"
+                <img
+                  src={cert.image}
+                  alt={cert.alt}
+                  className="w-full h-full object-contain"
                 />
-              </motion.div>
+              </motion.button>
             );
           })}
         </div>

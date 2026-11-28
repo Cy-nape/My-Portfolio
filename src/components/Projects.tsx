@@ -46,6 +46,13 @@ const projects: Project[] = [
     tags: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'Cryptography', 'HTML/CSS/JS'],
     image: '/imagestegnography.png',
     links: { github: 'https://github.com/Cy-nape/Image-Steganography.git', live: 'https://image-steganography-tawny.vercel.app/' }
+  },
+  {
+    title: 'DataScan: Privacy-Preserving DLP CLI Tool',
+    description: 'Built a lightweight Python DLP CLI that recursively scans files for credentials, financial data, and PII using regex, Verhoeff (Aadhaar), Luhn (cards), and Shannon entropy. Enforces zero-leak in-memory masking and outputs Rich tables or CI-ready JSON with severity-based exit codes, verified by 25 pytest cases.',
+    tags: ['Python', 'CLI', 'Rich', 'DLP', 'Pytest', 'CI/CD'],
+    image: '/datascan.png',
+    links: { github: 'https://github.com/Cy-nape/DataScan-DLP-Tool' }
   }
 ];
 

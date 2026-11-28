@@ -34,8 +34,8 @@ export default function Hero() {
           Building secure systems, analytics pipelines, and AI-powered tools.
         </motion.h2>
 
-        <motion.p variants={itemVariants} className="text-zinc-400 text-lg md:text-xl max-w-2xl leading-relaxed">
-          Computer Science undergraduate with strong foundations in DSA, C++, Python, and SQL, and hands-on experience building backend applications and data pipelines.
+        <motion.p variants={itemVariants} className="text-zinc-400 text-lg md:text-xl max-w-3xl leading-relaxed">
+          Computer Science undergraduate with a 9.09 CGPA and hands-on experience building Python-based data pipelines, performing exploratory data analysis and writing analytical SQL queries. Also experienced in building containerized full-stack applications using React, Flask, and Docker, with a merged contribution to Microsoft&apos;s SQL Tools Service.
         </motion.p>
       </motion.div>
     </section>
