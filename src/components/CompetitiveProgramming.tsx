@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, type ReactNode } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 // --- CONFIGURATION ---
 // Swap in your actual usernames here!
@@ -109,15 +109,12 @@ export default function CompetitiveProgramming() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         {/* LEETCODE CARD */}
-        <motion.a
+        <BlastCard
           href={`https://leetcode.com/u/${PROFILES.leetcode}/`}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="group block glass p-6 rounded-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border border-transparent hover:border-leetcode hover:shadow-[0_0_30px_-5px_rgba(255,161,22,0.3)] relative overflow-hidden"
+          delay={0.1}
+          blastColor="#ffa116"
+          hoverBorderClass="hover:border-leetcode focus-visible:border-leetcode"
+          hoverShadow="0 0 36px -4px rgba(255, 161, 22, 0.45)"
         >
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-xl font-semibold text-zinc-100 flex items-center gap-2">
@@ -169,18 +166,15 @@ export default function CompetitiveProgramming() {
               <span className="text-leetcode font-medium text-sm group-hover:underline">View Profile &rarr;</span>
             </div>
           )}
-        </motion.a>
+        </BlastCard>
 
         {/* CODEFORCES CARD */}
-        <motion.a
+        <BlastCard
           href={`https://codeforces.com/profile/${PROFILES.codeforces}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="group block glass p-6 rounded-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border border-transparent hover:border-codeforces hover:shadow-[0_0_30px_-5px_rgba(49,140,231,0.3)] relative overflow-hidden"
+          delay={0.2}
+          blastColor="#318CE7"
+          hoverBorderClass="hover:border-codeforces focus-visible:border-codeforces"
+          hoverShadow="0 0 36px -4px rgba(49, 140, 231, 0.45)"
         >
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-xl font-semibold text-zinc-100 flex items-center gap-2">
@@ -214,18 +208,15 @@ export default function CompetitiveProgramming() {
               <span className="text-codeforces font-medium text-sm group-hover:underline">View Profile &rarr;</span>
             </div>
           )}
-        </motion.a>
+        </BlastCard>
 
         {/* GITHUB CARD */}
-        <motion.a
+        <BlastCard
           href={`https://github.com/${PROFILES.github}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="group block glass p-6 rounded-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border border-transparent hover:border-zinc-300 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.2)] relative overflow-hidden"
+          delay={0.3}
+          blastColor="#e4e4e7"
+          hoverBorderClass="hover:border-zinc-300 focus-visible:border-zinc-300"
+          hoverShadow="0 0 36px -4px rgba(255, 255, 255, 0.35)"
         >
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-xl font-semibold text-zinc-100 flex items-center gap-2">
@@ -260,9 +251,171 @@ export default function CompetitiveProgramming() {
               <span className="text-white font-medium text-sm group-hover:underline">View Profile &rarr;</span>
             </div>
           )}
-        </motion.a>
+        </BlastCard>
         
       </div>
     </section>
+  );
+}
+
+const BLAST_SPARKS = Array.from({ length: 14 }, (_, i) => {
+  const angle = (i / 14) * Math.PI * 2;
+  const distance = i % 2 === 0 ? 155 : 120;
+  return {
+    id: i,
+    x: Math.cos(angle) * distance,
+    y: Math.sin(angle) * distance,
+    rotate: (angle * 180) / Math.PI,
+    size: i % 3 === 0 ? 10 : 7,
+    delay: (i % 3) * 0.025,
+  };
+});
+
+function BlastCard({
+  href,
+  delay,
+  blastColor,
+  hoverBorderClass,
+  hoverShadow,
+  children,
+}: {
+  href: string;
+  delay: number;
+  blastColor: string;
+  hoverBorderClass: string;
+  hoverShadow: string;
+  children: ReactNode;
+}) {
+  const [blastKey, setBlastKey] = useState(0);
+  const [isActive, setIsActive] = useState(false);
+  const reducedMotion = Boolean(useReducedMotion());
+
+  const triggerBlast = () => {
+    setIsActive(true);
+    setBlastKey((k) => k + 1);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: reducedMotion ? 0.15 : 0.5, delay }}
+      className="relative"
+    >
+      {/* Outward Explosive Shockwave Rings & Radial Sparks */}
+      <AnimatePresence>
+        {!reducedMotion && blastKey > 0 && (
+          <div
+            key={`blast-${blastKey}`}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+          >
+            {/* Primary Shockwave Ring */}
+            <motion.span
+              initial={{ opacity: 0.9, scale: 0.75 }}
+              animate={{ opacity: 0, scale: 1.32 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+              className="absolute inset-0 rounded-2xl border-2"
+              style={{
+                borderColor: blastColor,
+                boxShadow: `0 0 22px ${blastColor}`,
+              }}
+            />
+
+            {/* Secondary Delayed Shockwave Ring */}
+            <motion.span
+              initial={{ opacity: 0.65, scale: 0.8 }}
+              animate={{ opacity: 0, scale: 1.48 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.65, delay: 0.07, ease: 'easeOut' }}
+              className="absolute inset-0 rounded-2xl border"
+              style={{ borderColor: '#ffffff' }}
+            />
+
+            {/* Radial Spark / Shard Burst */}
+            {BLAST_SPARKS.map((spark) => (
+              <motion.span
+                key={spark.id}
+                initial={{ opacity: 1, x: 0, y: 0, scale: 0.5, rotate: spark.rotate }}
+                animate={{
+                  opacity: [1, 0.95, 0],
+                  x: spark.x,
+                  y: spark.y,
+                  scale: [0.5, 1.35, 0],
+                }}
+                transition={{
+                  duration: 0.58,
+                  delay: spark.delay,
+                  ease: 'easeOut',
+                }}
+                className="absolute rounded-full"
+                style={{
+                  width: spark.size * 1.6,
+                  height: Math.max(3, spark.size * 0.45),
+                  backgroundColor: spark.id % 3 === 0 ? '#ffffff' : blastColor,
+                  boxShadow: `0 0 10px ${blastColor}`,
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </AnimatePresence>
+
+      <motion.a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseEnter={triggerBlast}
+        onMouseLeave={() => setIsActive(false)}
+        onFocus={triggerBlast}
+        onBlur={() => setIsActive(false)}
+        animate={
+          reducedMotion
+            ? undefined
+            : isActive
+              ? {
+                  y: -8,
+                  scale: [1, 1.05, 0.99, 1.02],
+                  x: [0, -3, 3, -1.5, 0],
+                }
+              : { y: 0, scale: 1, x: 0 }
+        }
+        transition={
+          isActive && !reducedMotion
+            ? {
+                y: { type: 'spring', stiffness: 360, damping: 20 },
+                scale: { duration: 0.36, ease: 'easeOut' },
+                x: { duration: 0.3, ease: 'easeOut' },
+              }
+            : { type: 'spring', stiffness: 300, damping: 24 }
+        }
+        style={{
+          boxShadow: isActive ? hoverShadow : undefined,
+        }}
+        className={`group relative z-10 block glass p-6 rounded-2xl transition-colors duration-300 cursor-pointer border border-transparent ${hoverBorderClass} overflow-hidden focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4`}
+      >
+        {/* Inner Core Blast Flash */}
+        <AnimatePresence>
+          {!reducedMotion && blastKey > 0 && (
+            <motion.span
+              key={`core-${blastKey}`}
+              aria-hidden="true"
+              initial={{ opacity: 0.7, scale: 0.15 }}
+              animate={{ opacity: 0, scale: 1.9 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.48, ease: 'easeOut' }}
+              className="pointer-events-none absolute inset-0 rounded-2xl"
+              style={{
+                background: `radial-gradient(circle, rgba(255,255,255,0.65) 0%, ${blastColor}55 45%, transparent 72%)`,
+              }}
+            />
+          )}
+        </AnimatePresence>
+
+        <div className="relative z-10">{children}</div>
+      </motion.a>
+    </motion.div>
   );
 }

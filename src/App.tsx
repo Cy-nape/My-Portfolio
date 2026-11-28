@@ -14,13 +14,13 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <ExtraCurricular />
         <Experience />
         <Projects />
         <Skills />
         <Education />
         <CompetitiveProgramming />
         <Certifications />
-        <ExtraCurricular />
       </main>
       <footer className="py-8 text-center text-zinc-500 text-sm">
         <p>© {new Date().getFullYear()} Sahil Kulhar. Built with React & Framer Motion.</p>
